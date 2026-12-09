@@ -10,7 +10,8 @@
 <meta property="og:title" content="Amaan Siddiqui — Software Engineer">
 <meta property="og:description" content="CS @ Penn State · Incoming Software Engineer Co-op at TD Bank · Software engineering & AI.">
 <meta property="og:url" content="https://amaan01siddiqui.github.io">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2306070B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='900' font-size='20' fill='%23E9BA60'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -489,18 +490,17 @@ body.locked{overflow:hidden}
   animation:flash .9s ease-out 1.3s forwards}
 @keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 #power .row{position:relative;display:flex;align-items:center;gap:30px}
-#power .orb{position:relative;width:150px;height:150px;border-radius:50%;flex:none;display:grid;place-items:center;transform:translateX(165px) scale(0) rotateY(-200deg);
-  background:radial-gradient(circle at 34% 28%,#FFF6DC 0%,#F7DDA4 12%,#E9BA60 40%,#9C6E22 76%,#3E2A0A 100%);
-  box-shadow:inset -16px -20px 40px rgba(0,0,0,.5),inset 10px 12px 26px rgba(255,255,255,.28),0 0 70px rgba(233,186,96,.55),0 0 160px rgba(233,186,96,.25);
-  animation:orbIn 1s cubic-bezier(.2,1.25,.35,1) .8s forwards,orbSlide .9s cubic-bezier(.77,0,.18,1) 2s forwards}
+#power .orb{position:relative;width:170px;height:170px;flex:none;display:grid;place-items:center;transform:translateX(165px) scale(0) rotateY(-200deg);
+  filter:drop-shadow(0 0 26px rgba(233,186,96,.55)) drop-shadow(0 0 70px rgba(233,186,96,.25));
+  animation:orbIn 1s cubic-bezier(.2,1.25,.35,1) .8s forwards,orbSlide .9s cubic-bezier(.77,0,.18,1) 2s forwards,breathe 2.4s ease-in-out 3s infinite}
 @keyframes orbIn{to{transform:translateX(165px) scale(1) rotateY(0)}}
+@keyframes breathe{50%{filter:drop-shadow(0 0 40px rgba(233,186,96,.9)) drop-shadow(0 0 100px rgba(233,186,96,.35))}}
 @keyframes orbSlide{from{transform:translateX(165px) scale(1)}to{transform:translateX(0) scale(1)}}
-#power .orb::after{content:"";position:absolute;inset:0;border-radius:50%;overflow:hidden;
+#power .orb::after{content:"";position:absolute;inset:0;-webkit-mask:url(assets/logo.png) center/100% no-repeat;mask:url(assets/logo.png) center/100% no-repeat;
   background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:300% 100%;background-position:120% 0;
   animation:orbShine 1.1s ease-in-out 2.7s forwards}
 @keyframes orbShine{to{background-position:-60% 0}}
-#power .orb .mark{font-family:var(--display);font-weight:900;font-stretch:118%;font-size:58px;letter-spacing:-.05em;color:#2B1D06;
-  text-shadow:0 1.5px 0 rgba(255,240,200,.55),0 -1px 0 rgba(0,0,0,.35);opacity:0;transform:scale(1.6);filter:blur(8px);
+#power .orb .mark{width:100%;height:100%;opacity:0;transform:scale(1.6);filter:blur(8px);
   animation:markIn .6s cubic-bezier(.16,1,.3,1) 1.35s forwards}
 @keyframes markIn{to{opacity:1;transform:none;filter:none}}
 #power .orb .ring{position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(247,221,164,.5);opacity:0;animation:ringOut 1.2s ease-out 1.35s forwards}
@@ -516,9 +516,8 @@ body.locked{overflow:hidden}
 #power .ver{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:var(--px);font-size:8px;color:var(--faint);letter-spacing:.15em}
 @media (max-width:640px){
   #power .row{flex-direction:column;gap:22px}
-  #power .orb{width:120px;height:120px;transform:scale(0) rotateY(-200deg);animation:orbInM 1s cubic-bezier(.2,1.25,.35,1) .8s forwards}
+  #power .orb{width:140px;height:140px;transform:scale(0) rotateY(-200deg);animation:orbInM 1s cubic-bezier(.2,1.25,.35,1) .8s forwards}
   @keyframes orbInM{to{transform:none}}
-  #power .orb .mark{font-size:46px}
   #power .wm{text-align:center;clip-path:none;opacity:0;animation:wmInM .8s ease 2s forwards}
   @keyframes wmInM{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   #power .wm b{font-size:24px}
@@ -749,7 +748,7 @@ body.panel-open #dash{visibility:hidden}
   <div class="streaks"><i style="--a:0deg;animation-delay:0.00s"></i><i style="--a:35deg;animation-delay:0.07s"></i><i style="--a:72deg;animation-delay:0.14s"></i><i style="--a:110deg;animation-delay:0.21s"></i><i style="--a:148deg;animation-delay:0.28s"></i><i style="--a:185deg;animation-delay:0.00s"></i><i style="--a:222deg;animation-delay:0.07s"></i><i style="--a:258deg;animation-delay:0.14s"></i><i style="--a:295deg;animation-delay:0.21s"></i><i style="--a:330deg;animation-delay:0.28s"></i></div>
   <div class="halo"></div>
   <div class="row">
-    <div class="orb"><span class="ring"></span><div class="mark">AS</div></div>
+    <div class="orb"><span class="ring"></span><img class="mark" src="assets/logo.png" alt=""></div>
     <div class="wm"><b>AMAAN SIDDIQUI</b><span>GAME MODE</span></div>
   </div>
   <div class="flash"></div>
@@ -960,7 +959,6 @@ body.panel-open #dash{visibility:hidden}
       <div class="sec-num" aria-hidden="true">01</div>
       <div><div class="commit"><span class="hash">a1f9c03</span><span class="msg">whoami</span></div><div class="eyebrow">About me</div><h2>Engineer first, <em class="s">always learning.</em></h2></div>
     </div>
-    <p class="manifesto-p reveal">I build software that <em>holds up</em> when <em>real people</em> use it, and I ensure the details nobody sees: the edge case, the clean data layer, the interface that just feels obvious.</p>
     <div class="about-grid">
       <div class="card about-text reveal">
         <p>What pulls me toward <strong>AI</strong> is that it flips the usual approach: instead of writing every rule by hand, you build systems that find the patterns themselves. The part I want to master is the applied side, making something that works on clean data hold up against messy, incomplete input.</p>
