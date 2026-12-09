@@ -403,6 +403,8 @@ body{padding-bottom:28px}
 @media (max-width:760px){.status{display:none}body{padding-bottom:0}.to-top{bottom:22px!important}.manifesto{padding:10px 0 20px}}
 @media (prefers-reduced-motion:reduce){#boot{display:none}.manifesto .w{color:var(--ink)}}
 
+.sec-head{display:block!important}
+.cert .iss{padding-right:.14em;overflow-wrap:normal!important;word-break:keep-all}
 /* ============ RESPONSIVE ============ */
 @media (max-width:1080px){
   .nav-links{display:none}
@@ -515,13 +517,13 @@ body{padding-bottom:28px}
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Sections">
-  <a href="#about">About <span>01</span></a>
-  <a href="#experience">Experience <span>02</span></a>
-  <a href="#projects">Projects <span>03</span></a>
-  <a href="#education">Education <span>04</span></a>
-  <a href="#community">Community <span>05</span></a>
-  <a href="#skills">Skills &amp; Certifications <span>06</span></a>
-  <a href="#contact">Contact <span>07</span></a>
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#community">Community</a>
+  <a href="#skills">Skills &amp; Certifications</a>
+  <a href="#contact">Contact</a>
   <a href="game.html">Try game mode <span>▶</span></a>
   <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Famaan01siddiqui.github.io%2FAmaan_Siddiqui_Resume.docx" target="_blank" rel="noopener">View resume <span>↗</span></a>
 </nav>
@@ -565,14 +567,13 @@ body{padding-bottom:28px}
 <section id="about">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num" aria-hidden="true">01</div>
-      <div><div class="commit"><span class="hash">a1f9c03</span><span class="msg">whoami</span></div><div class="eyebrow">About me</div><h2>Engineer first, <em class="s">always learning.</em></h2></div>
+      <div><h2>About <em class="s">Me</em></h2></div>
     </div>
     <div class="about-grid">
       <div class="card about-text reveal">
         <p class="big">I like building software that holds up when real people use it, not just in the demo.</p>
-        <p>What pulls me toward <strong>AI</strong> is that it flips the usual approach: instead of writing every rule by hand, you build systems that find the patterns themselves. The part I want to master is the applied side, making something that works on clean data hold up against messy, incomplete input.</p>
-        <p>On the software side I care about what never shows up in a demo: catching edge cases before they become bugs, and building interfaces that feel obvious instead of clever. In January 2027 I'm joining <strong>TD Bank's Global Technology &amp; Solutions</strong> team as a Software Engineer Co-op.</p>
+        <p>What pulls me toward <strong>AI and machine learning</strong> is that they flip the usual approach: instead of writing every rule by hand, you build systems that learn the patterns themselves. I've been building with AI model APIs, like the grounded coaching assistant in ForgeAI, while digging into the ML fundamentals underneath: how models learn from data, how they're evaluated, and why they break on messy, real-world input.</p>
+        <p>On the software side I care about what never shows up in a demo: catching edge cases before they become bugs, and building interfaces that feel obvious instead of clever. My goal is to bring the two together and become the kind of engineer who can take an <strong>AI idea all the way to a product</strong> people actually trust.</p>
       </div>
       <div class="code reveal d2" aria-label="Quick facts about Amaan written as Java code">
         <div class="code-bar"><i></i><i></i><i></i><span>Amaan.java</span></div>
@@ -586,9 +587,7 @@ body{padding-bottom:28px}
 <section id="experience">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num" aria-hidden="true">02</div>
-      <div><div class="commit"><span class="hash">7e2b4d1</span><span class="msg">where I've shipped</span></div><div class="eyebrow">Experience</div><h2>Where I've <em class="s">worked.</em></h2></div>
-      <p class="sec-sub">From enterprise banking to a startup's front end, here's where I've been shipping and learning.</p>
+      <div><div class="eyebrow">Experience</div><h2>Where I've <em class="s">worked.</em></h2></div>
     </div>
     <div class="timeline">
       <div class="xp upcoming reveal">
@@ -654,16 +653,13 @@ body{padding-bottom:28px}
 <section id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num" aria-hidden="true">03</div>
-      <div><div class="commit"><span class="hash">c0de5a9</span><span class="msg">things I've built</span></div><div class="eyebrow">Projects</div><h2>Things I've <em class="s">built.</em></h2></div>
-      <p class="sec-sub">Designed and built end to end, from the data layer to the interface.</p>
+      <div><div class="eyebrow">Projects</div><h2>Things I've <em class="s">built.</em></h2></div>
     </div>
     <div class="projects">
 
       <!-- Hospital -->
       <article class="card project reveal">
         <div class="proj-art" aria-hidden="true">
-          <span class="idx">P/01</span>
           <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid meet">
             <defs>
               <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DDA4"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
@@ -723,7 +719,6 @@ body{padding-bottom:28px}
       <!-- ForgeAI -->
       <article class="card project flip reveal">
         <div class="proj-art" aria-hidden="true">
-          <span class="idx">P/02</span>
           <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid meet">
             <defs>
               <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DDA4"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
@@ -789,7 +784,6 @@ body{padding-bottom:28px}
       <!-- Sensors -->
       <article class="card project reveal">
         <div class="proj-art" aria-hidden="true">
-          <span class="idx">P/03</span>
           <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid meet">
             <defs>
               <pattern id="pcb" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(233,186,96,.12)"/></pattern>
@@ -868,8 +862,7 @@ body{padding-bottom:28px}
 <section id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num" aria-hidden="true">04</div>
-      <div><div class="commit"><span class="hash">e4d8f20</span><span class="msg">still learning</span></div><div class="eyebrow">Education</div><h2>Where I'm <em class="s">learning.</em></h2></div>
+      <div><div class="eyebrow">Education</div><h2>Where I'm <em class="s">learning.</em></h2></div>
     </div>
     <div class="edu">
       <div class="card edu-main reveal">
@@ -901,9 +894,7 @@ body{padding-bottom:28px}
 <section id="community">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num" aria-hidden="true">05</div>
-      <div><div class="commit"><span class="hash">b7a1e66</span><span class="msg">people first</span></div><div class="eyebrow">Leadership &amp; Communities</div><h2>Beyond the <em class="s">code.</em></h2></div>
-      <p class="sec-sub">Building communities and staying involved in the people side of engineering.</p>
+      <div><div class="eyebrow">Leadership &amp; Communities</div><h2>Beyond the <em class="s">code.</em></h2></div>
     </div>
     <div class="comm">
       <div class="card founder reveal">
@@ -929,8 +920,7 @@ body{padding-bottom:28px}
 <section id="skills">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-num" aria-hidden="true">06</div>
-      <div><div class="commit"><span class="hash">f00d1e5</span><span class="msg">the toolkit</span></div><div class="eyebrow">Skills &amp; Certifications</div><h2>My <em class="s">toolkit.</em></h2></div>
+      <div><div class="eyebrow">Skills &amp; Certifications</div><h2>My <em class="s">toolkit.</em></h2></div>
     </div>
     <div class="skills">
       <div class="card skill reveal">
@@ -970,8 +960,7 @@ body{padding-bottom:28px}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="contact-box reveal">
-      <div class="term"><span><b>$</b> git commit -m "hire amaan"</span><span class="ok">✓ ready to merge</span></div>
-      <div class="eyebrow">07 · Contact</div>
+      <div class="eyebrow">Contact</div>
       <h2>Let's build <em class="s">something.</em></h2>
       <p>Recruiting, a project idea, or just want to talk software and AI? My inbox is always open.</p>
       <div class="cta-row">
