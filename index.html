@@ -120,7 +120,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .socials svg{width:18px;height:18px}
 
 /* portrait — clean, nothing over the face */
-.portrait{position:relative;justify-self:end;width:100%;max-width:400px}
+.portrait{position:relative;justify-self:end;width:100%;max-width:340px}
 .portrait .frame{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;border:1px solid rgba(233,186,96,.35);
   box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 10px rgba(233,186,96,.035);transform:rotate(1.5deg);transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .portrait:hover .frame{transform:rotate(0deg) scale(1.01)}
@@ -405,7 +405,7 @@ body{padding-bottom:28px}
 @media (max-width:900px){
   .hero-grid,.about-grid,.edu,.comm{grid-template-columns:1fr}
   .hero-grid{gap:44px}
-  .portrait{justify-self:center;max-width:300px;order:-1}
+  .portrait{justify-self:center;max-width:250px;order:-1}
   .portrait .caption{display:none}
   .ticker{grid-template-columns:repeat(2,1fr)}
   .tick:nth-child(2){border-right:0}
@@ -421,7 +421,7 @@ body{padding-bottom:28px}
   .wrap{padding:0 20px}
   section{padding:84px 0}
   .hero{padding-top:calc(var(--nav-h) + 28px)}
-  .portrait{max-width:220px}
+  .portrait{max-width:185px}
   .portrait .corner{width:30px;height:30px}
   .pill{font-size:11.5px}
   .lede{font-size:16px}
@@ -516,7 +516,7 @@ body{padding-bottom:28px}
   <div class="wrap">
     <div class="hero-grid hero-stage" id="heroStage">
       <div>
-        <div class="hello reveal d1">Hi, I'm <span class="wave">👋</span></div>
+        <div class="hello reveal d1">Hi, I'm</div>
         <h1 class="reveal d1" aria-label="Amaan Siddiqui"><span id="n1" aria-hidden="true">Amaan</span> <span class="grad" id="n2" aria-hidden="true">Siddiqui.</span></h1>
         <div class="typed reveal d2" aria-live="polite">&gt; <b id="typed">Software Engineer</b><span class="caret"></span></div>
         <p class="lede reveal d3">I'm a Computer Science student at <strong>Penn State</strong> who builds where <strong>software engineering meets AI</strong>, from full-stack Java apps to AI-powered web tools.</p>
@@ -548,7 +548,7 @@ body{padding-bottom:28px}
 <!-- ================= MANIFESTO ================= -->
 <div class="manifesto" id="manifesto">
   <div class="wrap">
-    <p id="mtext" data-gold="holds,up,real,people">I build software that holds up when real people use it, and I sweat the details nobody sees: the edge case, the clean data layer, the interface that just feels obvious.</p>
+    <p id="mtext" data-gold="holds,up,real,people">I build software that holds up when real people use it, and I ensure the details nobody sees: the edge case, the clean data layer, the interface that just feels obvious.</p>
     <div class="sig"><b>// </b>a note from Amaan</div>
   </div>
 </div>
