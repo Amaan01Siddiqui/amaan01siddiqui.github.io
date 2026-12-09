@@ -997,23 +997,6 @@ body.panel-open #dash{visibility:hidden}
 }
 @media (max-width:900px){#scene .bgfront{display:none}}
 
-
-/* ---------- username gate ---------- */
-#gate{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#1b1409 0%,#060504 70%);overflow:auto}
-#gate.off{opacity:0;pointer-events:none;transition:opacity .5s ease}
-#gate .gbox{width:min(440px,100%);text-align:center;border:1px solid rgba(233,186,96,.4);border-radius:22px;padding:34px 28px 26px;background:rgba(14,11,7,.82);box-shadow:0 0 60px rgba(233,186,96,.12),inset 0 0 0 1px rgba(255,255,255,.03)}
-#gate img{display:block;margin:0 auto;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(233,186,96,.45))}
-#gate h2{margin:14px 0 6px;font:700 15px/1.4 var(--px,monospace);letter-spacing:.08em;color:#f3ead7;text-transform:uppercase}
-#gate p{margin:0 0 20px;font:400 14px/1.55 Inter,system-ui,sans-serif;color:#b9ad96}
-#gate label{display:block;text-align:left;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:#e9ba60;margin:0 0 8px}
-#gate input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,186,96,.45);background:#0a0805;color:#f3ead7;font:500 17px Inter,system-ui,sans-serif;outline:none}
-#gate input:focus{border-color:#e9ba60;box-shadow:0 0 0 3px rgba(233,186,96,.2)}
-#gate button{margin-top:16px;width:100%;padding:14px 18px;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(180deg,#f2c874,#d9a548);color:#1a1205;font:800 13px/1 var(--px,monospace);letter-spacing:.08em}
-#gate button:hover{filter:brightness(1.08)}
-#gate .gerr{min-height:18px;margin-top:10px;font:500 12.5px Inter,system-ui,sans-serif;color:#ff8f7a}
-#gate .gnote{margin-top:12px;font:400 11.5px/1.5 Inter,system-ui,sans-serif;color:#7d735f}
-#gate .gback{display:inline-block;margin-top:14px;font:500 12.5px Inter,system-ui,sans-serif;color:#b9ad96;text-decoration:none}
-#gate .gback:hover{color:#e9ba60}
 </style>
 <script data-goatcounter="https://amaan01siddiqui.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1163,21 +1146,6 @@ body.panel-open #dash{visibility:hidden}
 <span class="eye e1"></span><span class="eye e2"></span></div>
   </div>
   <canvas id="waves"></canvas><div class="grade"></div><div class="vig"></div><div class="grain"></div>
-</div>
-
-<!-- ============ USERNAME GATE ============ -->
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
-  <form class="gbox" id="gform" autocomplete="off">
-    <img src="assets/logo.png" alt="">
-    <h2 id="gt">Choose your username</h2>
-    <p>Pick a name to enter game mode. Your username is saved so I can see who stopped by.</p>
-    <label for="gname">USERNAME</label>
-    <input id="gname" name="gname" type="text" minlength="2" maxlength="24" placeholder="e.g. Jordan" required autofocus>
-    <div class="gerr" id="gerr" role="alert"></div>
-    <button type="submit">ENTER GAME MODE</button>
-    <div class="gnote">Letters, numbers, spaces, dots, dashes and underscores. 2 to 24 characters. Only the username is saved.</div>
-    <a class="gback" href="index.html">Back to the regular site</a>
-  </form>
 </div>
 
 <!-- ============ POWER ON ============ -->
@@ -1763,44 +1731,11 @@ body.panel-open #dash{visibility:hidden}
     document.body.classList.remove('locked'); dash.classList.add('on');
     setTimeout(route, 50);
   }
-  function startBoot(){
-    if (reduce || location.hash.length > 1){ power.style.display = 'none'; enter(); }
-    else {
-      setTimeout(enter, 6500);
-      power.addEventListener('click', enter);
-      addEventListener('keydown', function k(e){ if (e.key === ' ') e.preventDefault(); enter(); removeEventListener('keydown', k); });
-    }
-  }
-
-  /* ---------- username gate: required before game mode; name is logged as a GoatCounter event ---------- */
-  var gate = document.getElementById('gate'), gform = document.getElementById('gform'), gname = document.getElementById('gname'), gerr = document.getElementById('gerr');
-  function logVisit(name){
-    var done = false; try { done = sessionStorage.getItem('gm-logged') === name; } catch(e){}
-    if (done) return;
-    var tries = 0;
-    (function send(){
-      if (window.goatcounter && typeof window.goatcounter.count === 'function'){
-        window.goatcounter.count({path: 'gamemode/' + name.toLowerCase().replace(/\s+/g,'-'), title: 'Game mode: ' + name, event: true});
-        try { sessionStorage.setItem('gm-logged', name); } catch(e){}
-      } else if (tries++ < 40) setTimeout(send, 250);
-    })();
-  }
-  function release(name){
-    gate.classList.add('off'); setTimeout(function(){ gate.style.display = 'none'; }, 550);
-    logVisit(name); startBoot();
-  }
-  var saved = null; try { saved = localStorage.getItem('gm-user'); } catch(e){}
-  if (saved && /^[A-Za-z0-9 ._-]{2,24}$/.test(saved)){ gate.style.display = 'none'; logVisit(saved); startBoot(); }
+  if (reduce || location.hash.length > 1){ power.style.display = 'none'; enter(); }
   else {
-    document.body.classList.add('locked');
-    setTimeout(function(){ try { gname.focus(); } catch(e){} }, 50);
-    gform.addEventListener('submit', function(e){
-      e.preventDefault();
-      var v = gname.value.replace(/\s+/g,' ').trim();
-      if (!/^[A-Za-z0-9 ._-]{2,24}$/.test(v)){ gerr.textContent = 'Use 2 to 24 letters, numbers, spaces, dots, dashes or underscores.'; return; }
-      gerr.textContent = ''; try { localStorage.setItem('gm-user', v); } catch(e){}
-      release(v);
-    });
+    setTimeout(enter, 6500);
+    power.addEventListener('click', enter);
+    addEventListener('keydown', function k(e){ if (e.key === ' ') e.preventDefault(); enter(); removeEventListener('keydown', k); });
   }
 
   /* ---------- clock ---------- */
