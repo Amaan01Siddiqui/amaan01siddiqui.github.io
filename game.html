@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://amaan01siddiqui.github.io">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/lobby.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@1&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -957,6 +958,18 @@ body.panel-open #dash{visibility:hidden}
 .play{height:118px!important}.pl-main{margin-top:0!important}
 @media (max-width:900px){.hero-wrap{height:70vh;top:10vh;bottom:auto!important;opacity:.7!important}}
 
+/* ===== your artwork as the lobby background ===== */
+#scene .room,#scene .win,#scene .beams,#scene .pillars,#scene .racks,#scene .rail,#scene .desks,#scene .floor2,#scene .hero-wrap,#scene .grade{display:none!important}
+#scene .bgimg{position:absolute;inset:-2%;background:#050403 url(assets/lobby.jpg) 58% 38%/cover no-repeat;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.16,1,.3,1);animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{to{background-position:55% 36%;transform:scale(1.06)}}
+#scene .bgimg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(4,3,2,.78) 0%,rgba(4,3,2,.35) 28%,transparent 48%,transparent 70%,rgba(4,3,2,.45) 100%),
+  linear-gradient(180deg,rgba(4,3,2,.55) 0%,transparent 22%,transparent 68%,rgba(4,3,2,.8) 100%)}
+#scene .vig{background:radial-gradient(ellipse at 55% 45%,transparent 55%,rgba(0,0,0,.6))!important}
+#scene .grain{opacity:.06!important}
+@media (max-width:900px){#scene .bgimg{background-image:url(assets/lobby-sm.jpg);background-position:62% 30%;animation:none}}
+@media (prefers-reduced-motion:reduce){#scene .bgimg{animation:none}}
+
 </style>
 </head>
 <body class="locked">
@@ -964,6 +977,7 @@ body.panel-open #dash{visibility:hidden}
 <div class="crt" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><div class="tr"></div><div><small>ACHIEVEMENT UNLOCKED</small><b id="toastT"></b><span id="toastD"></span></div><div class="xp" id="toastX"></div></div>
 <div id="scene" aria-hidden="true">
+  <div class="bgimg" id="bgimg"></div>
   <div class="room"></div>
   <svg class="mtn win" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -1801,10 +1815,10 @@ body.panel-open #dash{visibility:hidden}
     t += .008;
     if (!reduce && !document.hidden) requestAnimationFrame(frame);
   }
-  var hw = document.getElementById('heroWrap'), mts = document.querySelectorAll('#scene .mtn');
+  var hw = document.getElementById('heroWrap'), mts = document.querySelectorAll('#scene .mtn'), bgi = document.getElementById('bgimg');
   if (matchMedia('(hover: hover)').matches && !reduce) addEventListener('mousemove', function(e){
     var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    hw.style.transform = 'translateX(-50%) translate(' + (-x * 14) + 'px,' + (-y * 8) + 'px)';
+    bgi.style.translate = (-x * 18) + 'px ' + (-y * 10) + 'px';
     mts.forEach(function(m, i){ m.style.transform = 'translateX(' + (-x * (6 + i * 10)) + 'px)'; });
   }, {passive:true});
   frame();
