@@ -1003,7 +1003,7 @@ body.panel-open #dash{visibility:hidden}
 #gate.off{opacity:0;pointer-events:none;transition:opacity .5s ease}
 #gate .gbox{width:min(440px,100%);text-align:center;border:1px solid rgba(233,186,96,.4);border-radius:22px;padding:34px 28px 26px;background:rgba(14,11,7,.82);box-shadow:0 0 60px rgba(233,186,96,.12),inset 0 0 0 1px rgba(255,255,255,.03)}
 #gate img{display:block;margin:0 auto;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(233,186,96,.45))}
-#gate h2{margin:14px 0 6px;font:700 15px/1.4 var(--px,monospace);letter-spacing:.08em;color:#f3ead7;text-transform:uppercase}
+#gate h2{margin:14px 0 22px;font:700 15px/1.4 var(--px,monospace);letter-spacing:.08em;color:#f3ead7;text-transform:uppercase}
 #gate p{margin:0 0 20px;font:400 14px/1.55 Inter,system-ui,sans-serif;color:#b9ad96}
 #gate label{display:block;text-align:left;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:#e9ba60;margin:0 0 8px}
 #gate input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,186,96,.45);background:#0a0805;color:#f3ead7;font:500 17px Inter,system-ui,sans-serif;outline:none}
@@ -1170,7 +1170,6 @@ body.panel-open #dash{visibility:hidden}
   <form class="gbox" id="gform" autocomplete="off">
     <img src="assets/logo.png" alt="">
     <h2 id="gt">Choose your username</h2>
-    <p>Pick a name to enter game mode. Your username is saved so I can see who stopped by.</p>
     <label for="gname">USERNAME</label>
     <input id="gname" name="gname" type="text" minlength="2" maxlength="24" placeholder="e.g. Jordan" required autofocus>
     <div class="gerr" id="gerr" role="alert"></div>
