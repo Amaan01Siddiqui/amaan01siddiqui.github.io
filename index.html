@@ -1099,7 +1099,7 @@ body{padding-bottom:28px}
   /* boot curtain */
   var boot = document.getElementById('boot'), bar = document.getElementById('bootBar'), line = document.getElementById('bootLine');
   var seen = false; try { seen = sessionStorage.getItem('booted') === '1'; sessionStorage.setItem('booted','1'); } catch(e){}
-  function startHero(){ decode(); }
+  function startHero(){}
   if (reduce || seen){ boot.style.display = 'none'; setTimeout(startHero, 200); }
   else {
     var steps = [['git clone amaan.dev', 25], ['npm run build', 60], ['deploying…', 90], ['ready ✓', 100]], k = 0;
