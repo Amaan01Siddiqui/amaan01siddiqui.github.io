@@ -982,6 +982,21 @@ body.panel-open #dash{visibility:hidden}
 .mode-sm .am-ico{width:30px;height:30px}.mode-sm .am-ico svg{width:15px;height:15px}
 .mode-sm .am-go{font-size:20px!important}
 
+.pills{display:flex;justify-content:flex-end;gap:10px}
+.pills .mode-sm{align-self:auto}
+/* push the camera back: sharp artwork smaller, blurred copy fills the edges */
+@media (min-width:901px){
+  #scene .bgimg{filter:blur(22px) brightness(.5) saturate(.9);animation:none!important}
+  #scene .bgfront{position:absolute;z-index:0;left:53%;top:46%;height:84vh;aspect-ratio:1672/941;transform:translate(-50%,-50%);background:url(assets/lobby.jpg) center/cover no-repeat;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);
+    -webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect;
+    animation:kb2 40s ease-in-out infinite alternate}
+  @keyframes kb2{to{scale:1.03}}
+  #scene .bgimg::after{display:none}
+  #scene .vig{background:radial-gradient(ellipse at 55% 45%,transparent 45%,rgba(0,0,0,.7))!important}
+}
+@media (max-width:900px){#scene .bgfront{display:none}}
+
 </style>
 </head>
 <body class="locked">
@@ -989,7 +1004,7 @@ body.panel-open #dash{visibility:hidden}
 <div class="crt" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><div class="tr"></div><div><small>ACHIEVEMENT UNLOCKED</small><b id="toastT"></b><span id="toastD"></span></div><div class="xp" id="toastX"></div></div>
 <div id="scene" aria-hidden="true">
-  <div class="bgimg" id="bgimg"></div>
+  <div class="bgimg" id="bgimg"></div><div class="bgfront" id="bgfront"></div>
   <div class="room"></div>
   <svg class="mtn win" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -1261,14 +1276,16 @@ body.panel-open #dash{visibility:hidden}
     </div>
 
     <div class="lobby-r">
-      <button class="squad" data-open="community" data-nav>
-        <span class="sq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span>
-        <span class="sq">ΠΚΑ</span><span class="sq">ΘΤ</span><span class="sq">AI</span><span class="sq">AWS</span>
-      </button>
+      <div class="pills">
       <button class="mode mode-sm" data-open="about" data-nav>
         <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
         <b>ABOUT ME</b><span class="am-go">›</span>
       </button>
+      <button class="mode mode-sm" data-open="community" data-nav>
+        <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span>
+        <b>COMMUNITY</b><span class="am-go">›</span>
+      </button>
+      </div>
       <button class="play" data-open="contact" data-nav>
         <span class="pl-main"><i>▷</i>CONNECT<i>◁</i></span>
       </button>
@@ -1825,7 +1842,7 @@ body.panel-open #dash{visibility:hidden}
   var hw = document.getElementById('heroWrap'), mts = document.querySelectorAll('#scene .mtn'), bgi = document.getElementById('bgimg');
   if (matchMedia('(hover: hover)').matches && !reduce) addEventListener('mousemove', function(e){
     var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    bgi.style.translate = (-x * 18) + 'px ' + (-y * 10) + 'px';
+    bgi.style.translate = (-x * 18) + 'px ' + (-y * 10) + 'px'; var bf = document.getElementById('bgfront'); if (bf) bf.style.translate = (-x * 12) + 'px ' + (-y * 7) + 'px';
     mts.forEach(function(m, i){ m.style.transform = 'translateX(' + (-x * (6 + i * 10)) + 'px)'; });
   }, {passive:true});
   frame();
