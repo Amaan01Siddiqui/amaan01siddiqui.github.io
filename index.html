@@ -515,7 +515,7 @@ body{padding-bottom:28px}
 </nav>
 <div class="status" id="status" aria-hidden="true">
   <div class="l"><span class="br">⎇ main</span><span><span class="dot">●</span> online</span><span>editing <b id="stFile">init.java</b></span></div>
-  <div class="r"><span id="stBuild">currently building: ForgeAI</span><span>Ln <b id="stLn">1</b></span><span id="stClock">ET --:--</span></div>
+  <div class="r"><span id="stBuild">currently building: ISS project</span><span>Ln <b id="stLn">1</b></span><span id="stClock">--:--</span></div>
 </div>
 
 <!-- ================= HEADER ================= -->
@@ -1164,10 +1164,29 @@ body{padding-bottom:28px}
   }
   addEventListener('scroll', track, {passive:true}); track();
 
-  /* live Eastern-time clock */
-  var clk = document.getElementById('stClock');
+  /* visitor location (from IP) + local clock */
+  var clk = document.getElementById('stClock'), place = '', zone = '';
   function tickClock(){
-    try { clk.textContent = 'State College · ' + new Date().toLocaleTimeString('en-US', {timeZone:'America/New_York', hour:'numeric', minute:'2-digit'}) + ' ET'; } catch(e){}
+    try {
+      var o = {hour:'numeric', minute:'2-digit', timeZoneName:'short'}; if (zone) o.timeZone = zone;
+      var t = new Date().toLocaleTimeString('en-US', o);
+      clk.textContent = (place ? place + ' \u00b7 ' : '') + t;
+    } catch(e){ try { clk.textContent = (place ? place + ' \u00b7 ' : '') + new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}); } catch(e2){} }
+  }
+  function setPlace(c, r, cc, tz){
+    var parts = [c]; if (cc === 'US' && r) parts.push(r); else if (cc) parts.push(cc);
+    place = parts.filter(Boolean).join(', '); if (tz) zone = tz;
+    try { sessionStorage.setItem('visitorLoc', JSON.stringify({place: place, zone: zone})); } catch(e){}
+    tickClock();
+  }
+  function getJSON(url){ return fetch(url, {cache:'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); }); }
+  var cached = null; try { cached = JSON.parse(sessionStorage.getItem('visitorLoc') || 'null'); } catch(e){}
+  if (cached && cached.place){ place = cached.place; zone = cached.zone || ''; }
+  else {
+    getJSON('https://get.geojs.io/v1/ip/geo.json').then(function(d){ if (!d.city && !d.country_code) throw 0; setPlace(d.city, d.region, d.country_code, d.timezone); })
+    .catch(function(){ return getJSON('https://ipwho.is/').then(function(d){ if (!d.success) throw 0; setPlace(d.city, d.region_code, d.country_code, d.timezone && d.timezone.id); }); })
+    .catch(function(){ return getJSON('https://ipapi.co/json/').then(function(d){ if (d.error) throw 0; setPlace(d.city, d.region_code, d.country_code, d.timezone); }); })
+    .catch(function(){});
   }
   tickClock(); setInterval(tickClock, 20000);
 
