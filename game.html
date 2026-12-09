@@ -970,6 +970,12 @@ body.panel-open #dash{visibility:hidden}
 @media (max-width:900px){#scene .bgimg{background-image:url(assets/lobby-sm.jpg);background-position:62% 30%;animation:none}}
 @media (prefers-reduced-motion:reduce){#scene .bgimg{animation:none}}
 
+.mode-sm{padding:12px 16px!important;justify-content:flex-start!important;gap:14px}
+.mode-sm b{font-size:18px!important;letter-spacing:.06em!important;flex:1}
+.am-ico{width:38px;height:38px;border-radius:50%;display:grid!important;margin:0!important;flex:none;place-items:center;background:rgba(233,186,96,.14);border:1px solid rgba(233,186,96,.45);color:var(--gold-hi)}
+.am-ico svg{width:19px;height:19px}
+.am-go{font-family:var(--display)!important;font-size:26px!important;color:var(--gold)!important;margin:0!important}
+
 </style>
 </head>
 <body class="locked">
@@ -1258,9 +1264,9 @@ body.panel-open #dash{visibility:hidden}
         <span class="sq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span>
         <span class="sq">ΠΚΑ</span><span class="sq">ΘΤ</span><span class="sq">AI</span><span class="sq">AWS</span>
       </button>
-      <button class="mode" data-open="experience" data-nav>
-        <div><b>SWE CO-OP <em>(JAN '27)</em></b><span>TD BANK <i>|</i> MOUNT LAUREL, NJ</span></div>
-        <svg class="mode-ill" viewBox="0 0 80 60"><path d="M10 58V30l12-8 12 8v28M30 58V20l14-10 14 10v38M54 58V34l10-6 10 6v24" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <button class="mode mode-sm" data-open="about" data-nav>
+        <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <b>ABOUT ME</b><span class="am-go">›</span>
       </button>
       <button class="play" data-open="contact" data-nav>
         <span class="pl-main"><i>▷</i>CONNECT<i>◁</i></span>
