@@ -937,6 +937,26 @@ body.panel-open #dash{visibility:hidden}
   .hints{display:none}
 }
 
+/* ===== realistic pass ===== */
+.hero-wrap{width:auto!important;height:min(78vh,780px);aspect-ratio:592/1500;bottom:72px!important}
+.knight{inset:0!important;animation:none!important;filter:drop-shadow(0 0 22px rgba(233,186,96,.22)) drop-shadow(0 40px 40px rgba(0,0,0,.85))!important;
+  -webkit-box-reflect:below -6px linear-gradient(transparent 82%,rgba(255,255,255,.14))}
+.knight svg{width:100%;height:100%;display:block}
+.knight .eye{top:15.9%!important;width:6.6%!important;height:1.5%!important;animation:eyes 6s ease-in-out infinite!important}
+.knight .e1{left:38.2%!important}.knight .e2{left:56.2%!important}
+@keyframes eyes{0%,100%{opacity:.55}50%{opacity:.9}}
+.pool{bottom:-2%!important;height:16%!important;left:-60%!important;right:-60%!important;opacity:.8}
+/* depth of field + no cartoon motion in the room */
+#scene .win{filter:saturate(.75) brightness(.8) blur(3px)!important}
+#scene .pillars,#scene .racks,#scene .rail,#scene .desks{filter:blur(2.2px)}
+#scene .rack i,#scene .desks b::after,#scene .beams i{animation:none!important}
+#scene .beams i{opacity:.75}
+#scene .grade{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:soft-light;
+  background:linear-gradient(180deg,rgba(40,70,80,.35),rgba(0,0,0,0) 45%,rgba(120,80,20,.3))}
+#scene .grain{opacity:.09!important}
+.play{height:118px!important}.pl-main{margin-top:0!important}
+@media (max-width:900px){.hero-wrap{height:70vh;top:10vh;bottom:auto!important;opacity:.7!important}}
+
 </style>
 </head>
 <body class="locked">
@@ -970,10 +990,120 @@ body.panel-open #dash{visibility:hidden}
   <div class="floor2"></div>
   <div class="hero-wrap" id="heroWrap">
     <div class="pool"></div>
-    <div class="platform"><i></i><i></i></div>
-    <div class="knight"><img src="assets/logo.png" alt=""><span class="eye e1"></span><span class="eye e2"></span></div>
+    <div class="knight"><svg class="knight-svg" viewBox="-40 0 592 1500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="kMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#030202"/><stop offset=".25" stop-color="#110D08"/><stop offset=".46" stop-color="#33281A"/>
+      <stop offset=".54" stop-color="#5C4826"/><stop offset=".66" stop-color="#1B150D"/><stop offset="1" stop-color="#040303"/>
+    </linearGradient>
+    <linearGradient id="kMetalV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A3A20"/><stop offset=".4" stop-color="#17120B"/><stop offset="1" stop-color="#040303"/>
+    </linearGradient>
+    <linearGradient id="kRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9B8"/><stop offset=".5" stop-color="#D9A650"/><stop offset="1" stop-color="#6B4D1C"/>
+    </linearGradient>
+    <linearGradient id="kSteel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2A2620"/><stop offset=".45" stop-color="#9C8F78"/><stop offset=".5" stop-color="#E8DCC2"/><stop offset=".56" stop-color="#7A6E5C"/><stop offset="1" stop-color="#1E1B17"/>
+    </linearGradient>
+    <linearGradient id="kCloth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#020202"/><stop offset=".22" stop-color="#0D0B09"/><stop offset=".5" stop-color="#1A1510"/><stop offset=".78" stop-color="#0D0B09"/><stop offset="1" stop-color="#020202"/>
+    </linearGradient>
+    <linearGradient id="kFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="kAO" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="kSpec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient>
+    <filter id="kGrain" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .4 0" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+      <feBlend in="SourceGraphic" in2="gi" mode="overlay" result="b"/>
+      <feGaussianBlur in="b" stdDeviation=".45"/>
+    </filter>
+    <filter id="kSoft"><feGaussianBlur stdDeviation="6"/></filter>
+
+    <!-- viewer's-left limbs; mirrored for the right side -->
+    <g id="kArm">
+      <!-- upper arm angles down and inward -->
+      <path d="M38 410 C30 490 52 580 92 660 L156 640 C134 560 124 480 122 418 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+      <path d="M58 450 C58 520 76 590 104 648" stroke="#F2D08E" stroke-width="2" opacity=".35" fill="none"/>
+      <!-- elbow -->
+      <ellipse cx="124" cy="664" rx="40" ry="32" transform="rotate(-25 124 664)" fill="url(#kMetalV)" stroke="url(#kRim)" stroke-width="1.6" stroke-opacity=".8"/>
+      <ellipse cx="116" cy="652" rx="16" ry="8" transform="rotate(-25 116 652)" fill="url(#kSpec)"/>
+      <!-- forearm reaches toward the hilt -->
+      <path d="M98 680 L156 668 L236 812 L196 846 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+      <path d="M122 690 L214 828" stroke="#F2D08E" stroke-width="1.6" opacity=".3"/>
+      <path d="M134 716 L170 706 M152 748 L190 736 M172 782 L208 770" stroke="#0A0806" stroke-width="4"/>
+      <!-- gauntlet wrapped on the grip -->
+      <path d="M196 806 C214 790 250 790 256 800 L256 872 C240 884 206 880 192 864 Z" fill="url(#kMetalV)" stroke="url(#kRim)" stroke-width="1.6" stroke-opacity=".8"/>
+      <path d="M202 822 L254 822 M200 840 L254 840 M202 858 L254 858" stroke="#0A0806" stroke-width="3"/>
+      <path d="M204 818 L252 816" stroke="#F2D08E" stroke-width="1.2" opacity=".5"/>
+    </g>
+    <g id="kLeg">
+      <!-- thigh -->
+      <path d="M150 1000 L252 1000 L240 1206 L166 1206 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+      <path d="M196 1012 L198 1198" stroke="#F2D08E" stroke-width="1.6" opacity=".3"/>
+      <!-- knee -->
+      <ellipse cx="203" cy="1226" rx="40" ry="30" fill="url(#kMetalV)" stroke="url(#kRim)" stroke-width="1.6" stroke-opacity=".85"/>
+      <path d="M174 1220 L203 1198 L232 1220" stroke="#F7DDA4" stroke-width="1.8" fill="none" opacity=".7"/>
+      <ellipse cx="196" cy="1214" rx="14" ry="7" fill="url(#kSpec)"/>
+      <!-- greave -->
+      <path d="M168 1248 L238 1248 L232 1420 L176 1420 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+      <path d="M204 1256 L204 1414" stroke="#E9BA60" stroke-width="2.2" opacity=".4"/>
+      <!-- sabaton, toe turned slightly out -->
+      <path d="M170 1418 L240 1418 L246 1452 C246 1470 160 1474 140 1462 C136 1446 150 1434 170 1418 Z" fill="url(#kMetalV)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+      <path d="M160 1444 L244 1440" stroke="#E9BA60" stroke-width="1.2" opacity=".4"/>
+    </g>
+  </defs>
+
+  <!-- contact shadow -->
+  <ellipse cx="256" cy="1468" rx="250" ry="26" fill="#000" opacity=".85" filter="url(#kSoft)"/>
+
+  <g filter="url(#kGrain)">
+    <!-- cape -->
+    <path d="M44 380 C2 700 -14 1080 -30 1470 L542 1470 C526 1080 510 700 468 380 Z" fill="url(#kCloth)"/>
+    <path d="M60 560 C40 880 28 1160 16 1466 M136 820 C126 1080 120 1280 116 1468 M376 820 C386 1080 392 1280 396 1468 M452 560 C472 880 484 1160 496 1466" stroke="#000" stroke-width="14" opacity=".55" fill="none"/>
+    <path d="M48 600 C30 900 20 1180 8 1466 M464 600 C482 900 492 1180 504 1466" stroke="#E9BA60" stroke-width="1.6" opacity=".22" fill="none"/>
+
+    <!-- legs -->
+    <use href="#kLeg"/>
+    <use href="#kLeg" transform="translate(512 0) scale(-1 1)"/>
+
+    <!-- torso -->
+    <path d="M118 400 L394 400 L366 860 L146 860 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".6"/>
+    <path d="M256 500 L256 856" stroke="#F7DDA4" stroke-width="2.6" opacity=".45"/>
+    <path d="M154 690 Q256 724 358 690 M150 750 Q256 784 362 750 M148 806 Q256 838 364 806" stroke="#070504" stroke-width="8" fill="none"/>
+    <path d="M154 686 Q256 720 358 686 M150 746 Q256 780 362 746 M148 802 Q256 834 364 802" stroke="#E9BA60" stroke-width="1.5" fill="none" opacity=".45"/>
+    <ellipse cx="226" cy="600" rx="40" ry="70" fill="url(#kSpec)" opacity=".35"/>
+
+    <!-- belt -->
+    <path d="M140 856 L372 856 L376 900 L136 900 Z" fill="#0A0806" stroke="url(#kRim)" stroke-width="1.6" stroke-opacity=".8"/>
+    <!-- faulds -->
+    <path d="M138 900 L252 900 L248 1040 L116 1024 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+    <path d="M260 900 L374 900 L396 1024 L264 1040 Z" fill="url(#kMetal)" stroke="url(#kRim)" stroke-width="1.4" stroke-opacity=".7"/>
+    <path d="M132 946 L250 952 M124 992 L249 1000 M262 952 L380 946 M263 1000 L388 992" stroke="#E9BA60" stroke-width="1.3" opacity=".38"/>
+    <path d="M116 1024 L248 1040 L264 1040 L396 1024 L396 1060 L116 1060 Z" fill="url(#kFade)"/>
+
+    <!-- greatsword planted in front -->
+    <path d="M240 912 L272 912 L266 1436 L256 1464 L246 1436 Z" fill="url(#kSteel)"/>
+    <path d="M256 920 L256 1430" stroke="#3A332A" stroke-width="2"/>
+    <path d="M170 882 C200 872 312 872 342 882 L350 902 C312 896 200 896 162 902 Z" fill="url(#kRim)"/>
+    <circle cx="256" cy="892" r="9" fill="#2A1E08" stroke="#F7DDA4" stroke-width="2"/>
+    <rect x="248" y="790" width="16" height="96" rx="5" fill="#1A140C" stroke="#6B4D1C" stroke-width="1.5"/>
+    <circle cx="256" cy="780" r="14" fill="url(#kRim)"/>
+
+    <!-- arms over the hilt -->
+    <use href="#kArm"/>
+    <use href="#kArm" transform="translate(512 0) scale(-1 1)"/>
+
+    <!-- shadow under the mantle -->
+    <path d="M40 380 L472 380 L472 600 L40 600 Z" fill="url(#kAO)"/>
+  </g>
+
+  <!-- helmet + mantle -->
+  <image href="assets/logo.png" x="-24" y="-20" width="560" height="560"/>
+</svg>
+<span class="eye e1"></span><span class="eye e2"></span></div>
   </div>
-  <canvas id="waves"></canvas><div class="vig"></div><div class="grain"></div>
+  <canvas id="waves"></canvas><div class="grade"></div><div class="vig"></div><div class="grain"></div>
 </div>
 
 <!-- ============ POWER ON ============ -->
@@ -1120,7 +1250,6 @@ body.panel-open #dash{visibility:hidden}
       </button>
       <button class="play" data-open="contact" data-nav>
         <span class="pl-main"><i>▷</i>CONNECT<i>◁</i></span>
-        <span class="pl-sub">HIRE AMAAN</span>
       </button>
     </div>
   </main>
@@ -1663,7 +1792,7 @@ body.panel-open #dash{visibility:hidden}
   function size(){ W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
   size(); addEventListener('resize', size);
   addEventListener('mousemove', function(e){ mx = e.clientX / innerWidth; my = e.clientY / innerHeight; }, {passive:true});
-  var dots = []; for (var i = 0; i < 70; i++) dots.push({x:Math.random(), y:Math.random(), r:Math.random()*1.8+.4, s:Math.random()*.0009+.0003, a:Math.random()*.6+.2});
+  var dots = []; for (var i = 0; i < 45; i++) dots.push({x:Math.random(), y:Math.random(), r:Math.random()*1.3+.3, s:Math.random()*.00025+.00006, a:Math.random()*.35+.1});
   function frame(){
     ctx.clearRect(0, 0, W, H);
     dots.forEach(function(d){ d.y -= d.s; if (d.y < -0.02){ d.y = 1.02; d.x = Math.random(); }
